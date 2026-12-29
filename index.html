@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="face back"></div><div class="spine"></div><div class="block"></div><div class="face front"></div>
     </div>
     <div class="open" aria-label="Capa aberta: contracapa, lombada e capa">
-      <img draggable="false" src="./contracapa2.webp?v=1" alt="Contracapa"><img draggable="false" class="sp" src="./lombada2.webp?v=1" alt="Lombada"><img draggable="false" src="./capa2.webp?v=1" alt="Capa">
+      <img draggable="false" src="./contracapa.webp?v=3" alt="Contracapa"><img draggable="false" class="sp" src="./lombada.webp?v=3" alt="Lombada"><img draggable="false" src="./capa.webp?v=3" alt="Capa">
     </div>
     <button class="vnav prev" id="vPrev" aria-label="Versão anterior da capa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="vnav next" id="vNext" aria-label="Próxima versão da capa"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -218,14 +218,14 @@ $('jump').onchange=e=>{if(!flip)return;const i=+e.target.value;around(i);flip.tu
 $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener('keydown',e=>{if(!fbm.classList.contains('hidden'))return;if(!flip||reader.classList.contains('hidden'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
 // ---- versões da capa ----
-const VERS=[{c:'./capa2.webp?v=1',b:'./contracapa2.webp?v=1',s:'./lombada2.webp?v=1'},{c:'./capa.webp?v=3',b:'./contracapa.webp?v=3',s:'./lombada.webp?v=3'}];
+const VERS=[{c:'./capa.webp?v=3',b:'./contracapa.webp?v=3',s:'./lombada.webp?v=3'},{c:'./capa2.webp?v=2',b:'./contracapa2.webp?v=2',s:'./lombada2.webp?v=2'}];
 let vi=0;
 function setVersion(n,anim){vi=(n+VERS.length)%VERS.length;const v=VERS[vi];
   const apply=()=>{const q=s=>stage.querySelector(s);q('.closed .front').style.backgroundImage=`url(${v.c})`;q('.closed .back').style.backgroundImage=`url(${v.b})`;q('.closed .spine').style.backgroundImage=`url(${v.s})`;
     const oi=stage.querySelectorAll('.open img');oi[0].src=v.b;oi[1].src=v.s;oi[2].src=v.c;
     const first=imgs[0],last=imgs[imgs.length-1];[[first,v.c],[last,v.b]].forEach(([im,u])=>{if(!im)return;im.dataset.src=u;if(im.getAttribute('src'))im.src=u});
     $('vLabel').textContent='Versão '+(vi+1);[...$('vDots').children].forEach((d,i)=>d.classList.toggle('on',i===vi));
-    try{localStorage.setItem('gw_capa',vi)}catch(e){}};
+    };
   if(anim){stage.classList.add('swap');setTimeout(()=>{apply();stage.classList.remove('swap')},220)}else apply()}
 VERS.forEach(v=>{const i=new Image();i.src=v.c});
 $('vPrev').onclick=e=>{e.stopPropagation();setVersion(vi-1,true)};$('vNext').onclick=e=>{e.stopPropagation();setVersion(vi+1,true)};
@@ -239,7 +239,7 @@ stage.addEventListener('touchmove',e=>{const t=e.touches[0];lx=t.clientX;ly=t.cl
 stage.addEventListener('touchend',endSwipe);
 $('closed').addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
 addEventListener('keydown',e=>{if(intro.classList.contains('hidden')||!fbm.classList.contains('hidden'))return;if(e.key==='ArrowRight')setVersion(vi+1,true);if(e.key==='ArrowLeft')setVersion(vi-1,true)});
-try{const sv=+localStorage.getItem('gw_capa');if(sv===1)vi=1}catch(e){}
+
 setVersion(vi,false);
 
 // ---- pedidos de alteração (Google Formulários) ----
