@@ -74,6 +74,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fb-th img{width:100%;height:100%;object-fit:cover;display:block}
 .fb-th button{position:absolute;top:2px;right:2px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(42,26,19,.75);color:#fff;font-size:13px;line-height:20px;padding:0}
 #fbImgHint{font-size:11.5px;color:#9a8576;margin:6px 0 0}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(28,17,12,.55);color:var(--ink);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.vnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vnav.prev{left:0}.vnav.next{right:0}
+.vers{display:flex;align-items:center;gap:10px;margin-top:-12px;font-size:13px;color:var(--mid)}
+.vers .dots{display:flex;gap:6px}.vers .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}.vers .dots i.on{background:var(--rosa)}
+.stage{touch-action:pan-y}
+.stage:not(.is-open) .open{pointer-events:none}.stage img{-webkit-user-drag:none;user-select:none}
+.stage .closed,.stage .open{transition-property:transform,opacity}
+.stage.swap .closed .face,.stage.swap .closed .spine,.stage.swap .open img{opacity:.15}
+.closed .face,.closed .spine,.open img{transition:opacity .25s ease}
 </style>
 <section id="intro" class="screen">
   <header class="head"><h1><i>Devocional</i> Golden Woman</h1><p>Liandra Wantowsky · prova digital</p></header>
@@ -82,15 +92,18 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="face back"></div><div class="spine"></div><div class="block"></div><div class="face front"></div>
     </div>
     <div class="open" aria-label="Capa aberta: contracapa, lombada e capa">
-      <img src="./contracapa.webp?v=3" alt="Contracapa"><img class="sp" src="./lombada.webp?v=3" alt="Lombada"><img src="./capa.webp?v=3" alt="Capa">
+      <img draggable="false" src="./contracapa2.webp?v=1" alt="Contracapa"><img draggable="false" class="sp" src="./lombada2.webp?v=1" alt="Lombada"><img draggable="false" src="./capa2.webp?v=1" alt="Capa">
     </div>
+    <button class="vnav prev" id="vPrev" aria-label="Versão anterior da capa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="vnav next" id="vNext" aria-label="Próxima versão da capa"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
+  <div class="vers" aria-live="polite"><span id="vLabel">Versão 1</span><span class="dots" id="vDots"><i class="on"></i><i></i></span></div>
   <div class="tabs" role="group" aria-label="Visualização da capa">
     <button id="tClosed" aria-pressed="true">Livro fechado</button>
     <button id="tOpen" aria-pressed="false">Capa aberta</button>
   </div>
   <button class="cta" id="go">Abrir e folhear</button>
-  <button class="fb-btn" id="fbIntro"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Pedir alteração na capa</button>
+  <button class="fb-btn" id="fbIntro"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Pedir alteração nesta capa</button>
   <div class="hint">436 páginas · arraste o canto da página com o dedo ou use as setas</div>
 </section>
 
@@ -204,6 +217,31 @@ $('next').onclick=()=>flip&&flip.flipNext();
 $('jump').onchange=e=>{if(!flip)return;const i=+e.target.value;around(i);flip.turnToPage(i);sync(flip.getCurrentPageIndex())};
 $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener('keydown',e=>{if(!fbm.classList.contains('hidden'))return;if(!flip||reader.classList.contains('hidden'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
+// ---- versões da capa ----
+const VERS=[{c:'./capa2.webp?v=1',b:'./contracapa2.webp?v=1',s:'./lombada2.webp?v=1'},{c:'./capa.webp?v=3',b:'./contracapa.webp?v=3',s:'./lombada.webp?v=3'}];
+let vi=0;
+function setVersion(n,anim){vi=(n+VERS.length)%VERS.length;const v=VERS[vi];
+  const apply=()=>{const q=s=>stage.querySelector(s);q('.closed .front').style.backgroundImage=`url(${v.c})`;q('.closed .back').style.backgroundImage=`url(${v.b})`;q('.closed .spine').style.backgroundImage=`url(${v.s})`;
+    const oi=stage.querySelectorAll('.open img');oi[0].src=v.b;oi[1].src=v.s;oi[2].src=v.c;
+    const first=imgs[0],last=imgs[imgs.length-1];[[first,v.c],[last,v.b]].forEach(([im,u])=>{if(!im)return;im.dataset.src=u;if(im.getAttribute('src'))im.src=u});
+    $('vLabel').textContent='Versão '+(vi+1);[...$('vDots').children].forEach((d,i)=>d.classList.toggle('on',i===vi));
+    try{localStorage.setItem('gw_capa',vi)}catch(e){}};
+  if(anim){stage.classList.add('swap');setTimeout(()=>{apply();stage.classList.remove('swap')},220)}else apply()}
+VERS.forEach(v=>{const i=new Image();i.src=v.c});
+$('vPrev').onclick=e=>{e.stopPropagation();setVersion(vi-1,true)};$('vNext').onclick=e=>{e.stopPropagation();setVersion(vi+1,true)};
+let sx=null,sy=null,lx=0,ly=0,moved=false;
+stage.addEventListener('pointerdown',e=>{sx=lx=e.clientX;sy=ly=e.clientY;moved=false});
+stage.addEventListener('pointermove',e=>{if(sx!=null){lx=e.clientX;ly=e.clientY}});
+const endSwipe=()=>{if(sx==null)return;const dx=lx-sx,dy=ly-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){moved=true;setVersion(vi+(dx<0?1:-1),true)}};
+stage.addEventListener('pointerup',endSwipe);stage.addEventListener('pointercancel',endSwipe);
+let tx=null,ty=null;stage.addEventListener('touchstart',e=>{const t=e.touches[0];sx=lx=t.clientX;sy=ly=t.clientY},{passive:true});
+stage.addEventListener('touchmove',e=>{const t=e.touches[0];lx=t.clientX;ly=t.clientY},{passive:true});
+stage.addEventListener('touchend',endSwipe);
+$('closed').addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
+addEventListener('keydown',e=>{if(intro.classList.contains('hidden')||!fbm.classList.contains('hidden'))return;if(e.key==='ArrowRight')setVersion(vi+1,true);if(e.key==='ArrowLeft')setVersion(vi-1,true)});
+try{const sv=+localStorage.getItem('gw_capa');if(sv===1)vi=1}catch(e){}
+setVersion(vi,false);
+
 // ---- pedidos de alteração (Google Formulários) ----
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeliVBar2iIzriVQd70-Y-nWmqmIHdT775djmOhazP9FgD0LA/formResponse';
 const E_PAGE='entry.592606711',E_TEXT='entry.238713615',E_NAME='entry.666510826';
@@ -216,12 +254,12 @@ function fbOpts(i){
   const all=[...new Set([...vis,...fixed])];
   $('fbPage').innerHTML=all.map(t=>`<option>${t}</option>`).join('')+'<option value="__outra">Outra página…</option>';
 }
-function fbShow(i,pre){fbOpts(i);if(pre)$('fbPage').value=pre;$('fbMsg').textContent='';$('fbMsg').className='';
+function fbShow(i,pre){fbOpts(i);if(pre){if(![...$('fbPage').options].some(o=>o.value===pre)){const o=document.createElement('option');o.textContent=pre;$('fbPage').prepend(o)}$('fbPage').value=pre}$('fbMsg').textContent='';$('fbMsg').className='';
   try{$('fbName').value=localStorage.getItem('gw_nome')||''}catch(e){}
   fbm.classList.remove('hidden');setTimeout(()=>$('fbText').focus(),50)}
 function fbHide(){fbm.classList.add('hidden')}
 $('fbOpen').onclick=()=>fbShow(flip?flip.getCurrentPageIndex():null);
-$('fbIntro').onclick=()=>fbShow(null,stage.classList.contains('is-open')?'Capa aberta (geral)':'Capa');
+$('fbIntro').onclick=()=>fbShow(null,(stage.classList.contains('is-open')?'Capa aberta':'Capa')+' · Versão '+(vi+1));
 $('fbCancel').onclick=fbHide;fbm.onclick=e=>{if(e.target===fbm)fbHide()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!fbm.classList.contains('hidden'))fbHide()},true);
 $('fbPage').onchange=e=>{if(e.target.value==='__outra'){const n=prompt('Número da página:');if(n&&/^\d+$/.test(n.trim())){const o=document.createElement('option');o.textContent='Página '+n.trim();e.target.prepend(o);e.target.value=o.textContent}else e.target.selectedIndex=0}};
