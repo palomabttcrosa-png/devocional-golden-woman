@@ -46,6 +46,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:focus-visible,.tabs button:focus-visible,.bar button:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
 .hint{font-size:12px;color:var(--mid);text-align:center}
 </style>
+<style>
+.fb-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(232,171,186,.55);background:rgba(232,171,186,.12);color:var(--ink);padding:9px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.fb-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+#fbIntro{margin-top:-14px}
+.bar #fbOpen{display:inline-flex;padding:0 14px;width:auto;height:40px;white-space:nowrap;flex:none;font-size:12.5px;border:1px solid rgba(232,171,186,.55);background:rgba(232,171,186,.14)}
+@media(max-width:420px){.bar #fbOpen{padding:0;width:40px;justify-content:center}.bar #fbOpen span{display:none}}
+#fbm{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,12,8,.55);backdrop-filter:blur(3px)}
+#fbm.hidden{display:none}
+#fbm .card{width:min(520px,100%);background:#f7f2ea;color:#2a1a13;border-radius:18px 18px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.35);user-select:text}
+@media(min-width:700px){#fbm{align-items:center}#fbm .card{border-radius:18px}}
+#fbm h2{margin:0 0 4px;font:500 26px/1.1 'Cormorant Garamond',Georgia,serif}
+#fbm p.sub{margin:0 0 16px;font-size:13px;color:#7a6556}
+#fbm label{display:block;font-size:12px;font-weight:700;color:#7a6556;margin:12px 0 6px}
+#fbm select,#fbm textarea,#fbm input{width:100%;font:inherit;font-size:16px;color:#2a1a13;background:#fff;border:1px solid #ddd0c2;border-radius:10px;padding:11px 12px;outline:none}
+#fbm textarea{min-height:120px;resize:vertical}
+#fbm select:focus,#fbm textarea:focus,#fbm input:focus{border-color:#b9707f;box-shadow:0 0 0 3px rgba(185,112,127,.18)}
+#fbm .row{display:flex;gap:10px;margin-top:18px}
+#fbm .row button{flex:1;border:0;border-radius:99px;padding:13px;font-weight:700;font-size:15px}
+#fbCancel{background:#e9dfd3;color:#2a1a13}#fbSend{background:#2a1a13;color:#f7f2ea}#fbSend:disabled{opacity:.5}
+#fbMsg{margin:12px 0 0;font-size:13px;min-height:18px;color:#7a6556}#fbMsg.ok{color:#3f7a4c;font-weight:700}#fbMsg.err{color:#a3443f}
+</style>
 <section id="intro" class="screen">
   <header class="head"><h1><i>Devocional</i> Golden Woman</h1><p>Liandra Wantowsky · prova digital</p></header>
   <div class="stage" id="stage">
@@ -61,6 +82,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button id="tOpen" aria-pressed="false">Capa aberta</button>
   </div>
   <button class="cta" id="go">Abrir e folhear</button>
+  <button class="fb-btn" id="fbIntro"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Pedir alteração na capa</button>
   <div class="hint">436 páginas · arraste o canto da página com o dedo ou use as setas</div>
 </section>
 
@@ -94,11 +116,23 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button id="prev" title="Página anterior" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span id="count">capa</span>
     <button id="next" title="Próxima página" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="fbOpen" class="fb-btn" title="Pedir alteração nesta página" aria-label="Pedir alteração nesta página"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Alterar</span></button>
     <select id="jump" aria-label="Ir para"></select>
     <button id="fs" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </nav>
 </section>
 
+<div id="fbm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="fbT">
+ <form class="card" id="fbForm">
+  <h2 id="fbT">Pedir alteração</h2>
+  <p class="sub">Escreva o que você quer mudar. Cada pedido fica guardado separado, com o número da página.</p>
+  <label for="fbPage">Onde</label><select id="fbPage"></select>
+  <label for="fbText">O que você quer alterar</label><textarea id="fbText" required placeholder="Ex.: trocar a palavra X por Y no segundo parágrafo"></textarea>
+  <label for="fbName">Seu nome</label><input id="fbName" autocomplete="name" placeholder="Seu nome">
+  <p id="fbMsg" aria-live="polite"></p>
+  <div class="row"><button type="button" id="fbCancel">Fechar</button><button type="submit" id="fbSend">Enviar pedido</button></div>
+ </form>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 {
@@ -158,7 +192,35 @@ $('prev').onclick=()=>flip&&flip.flipPrev();
 $('next').onclick=()=>flip&&flip.flipNext();
 $('jump').onchange=e=>{if(!flip)return;const i=+e.target.value;around(i);flip.turnToPage(i);sync(flip.getCurrentPageIndex())};
 $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
-addEventListener('keydown',e=>{if(!flip||reader.classList.contains('hidden'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
+addEventListener('keydown',e=>{if(!fbm.classList.contains('hidden'))return;if(!flip||reader.classList.contains('hidden'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
+// ---- pedidos de alteração (Google Formulários) ----
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeliVBar2iIzriVQd70-Y-nWmqmIHdT775djmOhazP9FgD0LA/formResponse';
+const E_PAGE='entry.592606711',E_TEXT='entry.238713615',E_NAME='entry.666510826';
+const fbm=$('fbm');
+function fbOpts(i){
+  const fixed=['Capa','Lombada','Contracapa','Capa aberta (geral)','Livro todo (geral)'];
+  let vis=[];
+  if(i!=null&&flip){const lab=k=>pages[k]?.label;const cand=flip.getOrientation()==='portrait'?[i]:[i,i+1];
+    cand.forEach(k=>{const l=lab(k);if(/^\d+$/.test(l))vis.push('Página '+l);else if(l==='capa')vis.push('Capa');else if(l==='contracapa')vis.push('Contracapa')})}
+  const all=[...new Set([...vis,...fixed])];
+  $('fbPage').innerHTML=all.map(t=>`<option>${t}</option>`).join('')+'<option value="__outra">Outra página…</option>';
+}
+function fbShow(i,pre){fbOpts(i);if(pre)$('fbPage').value=pre;$('fbMsg').textContent='';$('fbMsg').className='';
+  try{$('fbName').value=localStorage.getItem('gw_nome')||''}catch(e){}
+  fbm.classList.remove('hidden');setTimeout(()=>$('fbText').focus(),50)}
+function fbHide(){fbm.classList.add('hidden')}
+$('fbOpen').onclick=()=>fbShow(flip?flip.getCurrentPageIndex():null);
+$('fbIntro').onclick=()=>fbShow(null,stage.classList.contains('is-open')?'Capa aberta (geral)':'Capa');
+$('fbCancel').onclick=fbHide;fbm.onclick=e=>{if(e.target===fbm)fbHide()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!fbm.classList.contains('hidden'))fbHide()},true);
+$('fbPage').onchange=e=>{if(e.target.value==='__outra'){const n=prompt('Número da página:');if(n&&/^\d+$/.test(n.trim())){const o=document.createElement('option');o.textContent='Página '+n.trim();e.target.prepend(o);e.target.value=o.textContent}else e.target.selectedIndex=0}};
+$('fbForm').onsubmit=async e=>{e.preventDefault();const t=$('fbText').value.trim();if(!t){$('fbText').focus();return}
+  const nome=$('fbName').value.trim();try{localStorage.setItem('gw_nome',nome)}catch(err){}
+  const body=new URLSearchParams();body.append(E_PAGE,$('fbPage').value);body.append(E_TEXT,t);body.append(E_NAME,nome);
+  $('fbSend').disabled=true;$('fbMsg').className='';$('fbMsg').textContent='Enviando…';
+  try{await fetch(FORM,{method:'POST',mode:'no-cors',body});$('fbMsg').className='ok';$('fbMsg').textContent='Pedido enviado. Obrigada!';$('fbText').value='';setTimeout(fbHide,1400)}
+  catch(err){$('fbMsg').className='err';$('fbMsg').textContent='Não foi possível enviar agora. Verifique a internet e tente de novo.'}
+  finally{$('fbSend').disabled=false}};
 }
 </script>
 </body>
