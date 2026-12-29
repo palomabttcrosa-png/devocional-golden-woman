@@ -30,10 +30,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .closed{position:absolute;width:min(64vw,calc(min(62vh,640px)*.695));aspect-ratio:605/870;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .closed:hover{transform:rotateY(-14deg) rotateX(2deg)}
 .closed .face{position:absolute;inset:0;background:#d9d4cc center/cover no-repeat;border-radius:2px 4px 4px 2px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),inset 4px 0 6px -2px rgba(0,0,0,.25)}
-.closed .front{background-image:url(./capa.webp?v=3);transform:translateZ(14px)}
-.closed .spine{position:absolute;top:0;left:0;width:28px;height:100%;background:url(./lombada.webp?v=3) center/cover;transform-origin:left;transform:rotateY(-90deg) translateZ(0) translateX(-14px)}
+.closed .front{background-image:url(./capa.webp?v=4);transform:translateZ(14px)}
+.closed .spine{position:absolute;top:0;left:0;width:28px;height:100%;background:url(./lombada.webp?v=4) center/cover;transform-origin:left;transform:rotateY(-90deg) translateZ(0) translateX(-14px)}
 .closed .block{position:absolute;top:1.2%;right:-1px;width:26px;height:97.6%;transform-origin:right;transform:rotateY(90deg) translateX(13px);background:repeating-linear-gradient(90deg,#efe7dc 0 1px,#ddd2c4 1px 2px)}
-.closed .back{transform:translateZ(-14px) rotateY(180deg);background-image:url(./contracapa.webp?v=3)}
+.closed .back{transform:translateZ(-14px) rotateY(180deg);background-image:url(./contracapa.webp?v=4)}
 .open{position:absolute;width:min(92vw,calc(min(62vh,640px)*1.3));aspect-ratio:1320/870;display:flex;opacity:0;transform:scale(.94);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
 .open img{height:100%;display:block;min-width:0}.open img:not(.sp){flex:605 1 0;width:0;object-fit:cover}.open .sp{flex:110 1 0;width:0;object-fit:cover}
 .open .sp{width:auto;box-shadow:inset 6px 0 8px -6px rgba(0,0,0,.3),inset -6px 0 8px -6px rgba(0,0,0,.3)}
@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="face back"></div><div class="spine"></div><div class="block"></div><div class="face front"></div>
     </div>
     <div class="open" aria-label="Capa aberta: contracapa, lombada e capa">
-      <img draggable="false" src="./contracapa.webp?v=3" alt="Contracapa"><img draggable="false" class="sp" src="./lombada.webp?v=3" alt="Lombada"><img draggable="false" src="./capa.webp?v=3" alt="Capa">
+      <img draggable="false" src="./contracapa.webp?v=4" alt="Contracapa"><img draggable="false" class="sp" src="./lombada.webp?v=4" alt="Lombada"><img draggable="false" src="./capa.webp?v=4" alt="Capa">
     </div>
     <button class="vnav prev" id="vPrev" aria-label="Versão anterior da capa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="vnav next" id="vNext" aria-label="Próxima versão da capa"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -162,9 +162,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 {
 const N=436, pad=n=>String(n).padStart(3,'0');
 // ordem: capa, guarda, páginas 1..436, guarda, contracapa
-const pages=[{src:'./capa.webp?v=3',hard:1,label:'capa'},{guarda:1,hard:1,label:'guarda'}];
+const pages=[{src:'./capa.webp?v=4',hard:1,label:'capa'},{guarda:1,hard:1,label:'guarda'}];
 for(let p=1;p<=N;p++)pages.push({src:'./'+pad(p)+'.webp',label:String(p)});
-pages.push({guarda:1,hard:1,label:'guarda'},{src:'./contracapa.webp?v=3',hard:1,label:'contracapa'});
+pages.push({guarda:1,hard:1,label:'guarda'},{src:'./contracapa.webp?v=4',hard:1,label:'contracapa'});
 const idx=p=>p+1; // índice da página p do livro
 const marks=[['Capa',0],['Folha de rosto',idx(1)],['Carta',idx(4)],['Como ler',idx(6)],['Sumário',idx(8)],
  ['Janeiro',idx(10)],['Fevereiro',idx(44)],['Março',idx(74)],['Abril',idx(108)],['Maio',idx(140)],['Junho',idx(174)],
@@ -218,7 +218,7 @@ $('jump').onchange=e=>{if(!flip)return;const i=+e.target.value;around(i);flip.tu
 $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener('keydown',e=>{if(!fbm.classList.contains('hidden'))return;if(!flip||reader.classList.contains('hidden'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
 // ---- versões da capa ----
-const VERS=[{c:'./capa.webp?v=3',b:'./contracapa.webp?v=3',s:'./lombada.webp?v=3'},{c:'./capa2.webp?v=3',b:'./contracapa2.webp?v=3',s:'./lombada2.webp?v=3'}];
+const VERS=[{c:'./capa.webp?v=4',b:'./contracapa.webp?v=4',s:'./lombada.webp?v=4'},{c:'./capa2.webp?v=4',b:'./contracapa2.webp?v=4',s:'./lombada2.webp?v=4'}];
 let vi=0;
 function setVersion(n,anim){vi=(n+VERS.length)%VERS.length;const v=VERS[vi];
   const apply=()=>{const q=s=>stage.querySelector(s);q('.closed .front').style.backgroundImage=`url(${v.c})`;q('.closed .back').style.backgroundImage=`url(${v.b})`;q('.closed .spine').style.backgroundImage=`url(${v.s})`;
