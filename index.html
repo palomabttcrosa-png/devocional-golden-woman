@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Devocional Golden Woman</title>
+<meta name="claude:search" content="Livro digital folheável do Devocional Golden Woman, um devocional diário de 365 dias. Mostra o livro fechado, a capa aberta e todas as páginas com textura de papel, que se viram arrastando com o dedo ou com o mouse, como um livro de verdade. Também chamado de flipbook ou prova digital do livro.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a1a13;--bg2:#3b2a20;--ink:#f3ede4;--mid:#c9b8a6;--rosa:#e8abba;--papel:#f3ede4}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 35%,#4a352a 0%,var(--bg) 60%,#1c110c 100%);color:var(--ink);font:15px/1.5 Mulish,system-ui,sans-serif;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
+.hidden{opacity:0;visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+
+<style>
+#intro{gap:28px;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.head h1{margin:0;font:500 clamp(26px,6.4vw,34px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
+.head h1 i{font-weight:400;color:var(--rosa)}
+.head p{margin:0;font-size:12px;letter-spacing:.04em;color:var(--mid)}
+.stage{position:relative;width:min(92vw,1100px);height:min(62vh,640px);display:flex;align-items:center;justify-content:center;perspective:2200px}
+.closed{position:absolute;width:min(64vw,calc(min(62vh,640px)*.695));aspect-ratio:605/870;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.closed:hover{transform:rotateY(-14deg) rotateX(2deg)}
+.closed .face{position:absolute;inset:0;background:#d9d4cc center/cover no-repeat;border-radius:2px 4px 4px 2px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),inset 4px 0 6px -2px rgba(0,0,0,.25)}
+.closed .front{background-image:url(./capa.webp);transform:translateZ(14px)}
+.closed .spine{position:absolute;top:0;left:0;width:28px;height:100%;background:url(./lombada.webp) center/cover;transform-origin:left;transform:rotateY(-90deg) translateZ(0) translateX(-14px)}
+.closed .block{position:absolute;top:1.2%;right:-1px;width:26px;height:97.6%;transform-origin:right;transform:rotateY(90deg) translateX(13px);background:repeating-linear-gradient(90deg,#efe7dc 0 1px,#ddd2c4 1px 2px)}
+.closed .back{transform:translateZ(-14px) rotateY(180deg);background-image:url(./contracapa.webp)}
+.open{position:absolute;width:min(92vw,calc(min(62vh,640px)*1.3));aspect-ratio:1320/870;display:flex;opacity:0;transform:scale(.94);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.open img{height:100%;display:block;min-width:0}.open img:not(.sp){flex:605 1 0;width:0;object-fit:cover}.open .sp{flex:110 1 0;width:0;object-fit:cover}
+.open .sp{width:auto;box-shadow:inset 6px 0 8px -6px rgba(0,0,0,.3),inset -6px 0 8px -6px rgba(0,0,0,.3)}
+.stage.is-open .closed{opacity:0;transform:rotateY(-80deg)}
+.stage.is-open .open{opacity:1;transform:none}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:4px;border-radius:99px}
+.tabs button{border:0;background:none;padding:10px 18px;border-radius:99px;font-size:13px;color:var(--mid)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cta{border:0;background:var(--rosa);color:#2a1a13;font-weight:700;padding:15px 34px;border-radius:99px;font-size:15px;letter-spacing:.02em;box-shadow:0 10px 30px -10px rgba(232,171,186,.6)}
+.cta:focus-visible,.tabs button:focus-visible,.bar button:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.hint{font-size:12px;color:var(--mid);text-align:center}
+</style>
+<section id="intro" class="screen">
+  <header class="head"><h1><i>Devocional</i> Golden Woman</h1><p>Liandra Wantowsky · prova digital</p></header>
+  <div class="stage" id="stage">
+    <div class="closed" id="closed" aria-label="Livro fechado">
+      <div class="face back"></div><div class="spine"></div><div class="block"></div><div class="face front"></div>
+    </div>
+    <div class="open" aria-label="Capa aberta: contracapa, lombada e capa">
+      <img src="./contracapa.webp" alt="Contracapa"><img class="sp" src="./lombada.webp" alt="Lombada"><img src="./capa.webp" alt="Capa">
+    </div>
+  </div>
+  <div class="tabs" role="group" aria-label="Visualização da capa">
+    <button id="tClosed" aria-pressed="true">Livro fechado</button>
+    <button id="tOpen" aria-pressed="false">Capa aberta</button>
+  </div>
+  <button class="cta" id="go">Abrir e folhear</button>
+  <div class="hint">436 páginas · arraste o canto da página com o dedo ou use as setas</div>
+</section>
+
+<style>
+#reader{padding:12px 8px calc(84px + env(safe-area-inset-bottom))}
+#bookWrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#book{margin:0 auto;position:relative}
+.page{background:var(--papel);overflow:hidden}
+.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.page img.ok{opacity:1}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.22;mix-blend-mode:multiply}
+.page.--left::before,.page.--right::before{content:"";position:absolute;top:0;bottom:0;width:9%;z-index:2;pointer-events:none}
+.page.--left::before{right:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(40,25,15,.10) 60%,rgba(40,25,15,.28))}
+.page.--right::before{left:0;background:linear-gradient(270deg,rgba(0,0,0,0),rgba(40,25,15,.10) 60%,rgba(40,25,15,.28))}
+.page.hard{background:#d9d4cc}
+.page.hard::after{opacity:.12}
+.guarda{background:#e9dfd2}
+.bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(28,17,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);padding:6px;border-radius:99px;max-width:calc(100vw - 16px)}
+.bar button{border:0;background:none;width:44px;height:44px;border-radius:99px;display:grid;place-items:center}
+.bar button:hover{background:rgba(255,255,255,.08)}
+.bar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bar select{appearance:none;-webkit-appearance:none;border:0;background:rgba(255,255,255,.07);color:var(--ink);font:600 13px Mulish,sans-serif;height:44px;padding:0 16px;border-radius:99px;max-width:42vw}
+.bar select option{color:#000}
+#count{font-size:12px;color:var(--mid);min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+#loading{position:absolute;font-size:13px;color:var(--mid)}
+</style>
+<section id="reader" class="screen hidden" aria-label="Livro aberto">
+  <div id="bookWrap"><div id="loading">Preparando o livro…</div><div id="book"></div></div>
+  <nav class="bar" aria-label="Navegação">
+    <button id="home" title="Voltar para a capa" aria-label="Voltar para a capa"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+    <button id="prev" title="Página anterior" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="count">capa</span>
+    <button id="next" title="Próxima página" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <select id="jump" aria-label="Ir para"></select>
+    <button id="fs" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+const N=436, pad=n=>String(n).padStart(3,'0');
+// ordem: capa, guarda, páginas 1..436, guarda, contracapa
+const pages=[{src:'./capa.webp',hard:1,label:'capa'},{guarda:1,hard:1,label:'guarda'}];
+for(let p=1;p<=N;p++)pages.push({src:'./'+pad(p)+'.webp',label:String(p)});
+pages.push({guarda:1,hard:1,label:'guarda'},{src:'./contracapa.webp',hard:1,label:'contracapa'});
+const idx=p=>p+1; // índice da página p do livro
+const marks=[['Capa',0],['Folha de rosto',idx(1)],['Carta',idx(4)],['Como ler',idx(6)],['Sumário',idx(8)],
+ ['Janeiro',idx(10)],['Fevereiro',idx(44)],['Março',idx(74)],['Abril',idx(108)],['Maio',idx(140)],['Junho',idx(174)],
+ ['Julho',idx(206)],['Agosto',idx(240)],['Setembro',idx(274)],['Outubro',idx(306)],['Novembro',idx(340)],['Dezembro',idx(372)],
+ ['A Palavra para cada momento',idx(405)],['Plano de leitura',idx(408)],['Anotações',idx(420)],['Contracapa',pages.length-1]];
+
+const $=id=>document.getElementById(id);
+const stage=$('stage'),intro=$('intro'),reader=$('reader');
+function view(open){stage.classList.toggle('is-open',open);$('tOpen').setAttribute('aria-pressed',open);$('tClosed').setAttribute('aria-pressed',!open)}
+$('tOpen').onclick=()=>view(true);$('tClosed').onclick=()=>view(false);
+$('closed').onclick=()=>view(true);
+
+const bookEl=$('book');
+bookEl.innerHTML=pages.map((pg,i)=>`<div class="page${pg.hard?' hard':''}${pg.guarda?' guarda':''}" data-density="${pg.hard?'hard':'soft'}">${pg.src?`<img alt="${pg.label==='capa'?'Capa':pg.label==='contracapa'?'Contracapa':'Página '+pg.label}" data-src="${pg.src}" decoding="async">`:''}</div>`).join('');
+$('jump').innerHTML=marks.map(([t,i])=>`<option value="${i}">${t}</option>`).join('');
+
+const imgs=[...bookEl.querySelectorAll('.page')].map(d=>d.querySelector('img'));
+function load(i){const im=imgs[i];if(!im||im.src)return;im.onload=()=>im.classList.add('ok');im.src=im.dataset.src}
+function around(i){for(let k=i-4;k<=i+7;k++)if(k>=0&&k<imgs.length)load(k)}
+[0,1,2,3,pages.length-1].forEach(load);
+
+let flip=null;
+function label(i){
+  if(i===0)return 'capa';if(i>=pages.length-1)return 'contracapa';
+  const a=pages[i]?.label,b=pages[i+1]?.label;
+  if(flip&&flip.getOrientation()==='portrait')return /^\d+$/.test(a)?'pág. '+a:a;
+  const nums=[a,b].filter(x=>/^\d+$/.test(x));return nums.length?'pág. '+nums.join('–'):a;
+}
+function sync(i){$('count').textContent=label(i);let best=0;marks.forEach(([t,k],j)=>{if(k<=i+1)best=j});$('jump').value=marks[best][1];around(i)}
+
+function fit(){const w=$('bookWrap'),W=w.clientWidth,H=w.clientHeight,r=726/1044;
+  const spread=W>H*1.05;let bh=Math.min(H,(spread?W/2:W)/r);bookEl.style.width=Math.floor(bh*r*(spread?2:1))+'px';bookEl.style.height=Math.floor(bh)+'px'}
+addEventListener('resize',()=>{if(!flip||reader.classList.contains('hidden'))return;fit();flip.update()});
+function start(){
+  if(flip){fit();flip.update();return}
+  fit();
+  if(!window.St||!St.PageFlip){$('loading').textContent='Não foi possível carregar o folheador. Verifique a conexão e recarregue a página.';return}
+  flip=new St.PageFlip(bookEl,{width:726,height:1044,size:'stretch',minWidth:260,maxWidth:1200,minHeight:374,maxHeight:1726,
+    showCover:true,usePortrait:true,autoSize:true,drawShadow:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,swipeDistance:24,showPageCorners:true});
+  flip.loadFromHTML(bookEl.querySelectorAll('.page'));
+  $('loading').remove();
+  flip.on('flip',e=>sync(e.data));
+  flip.on('changeOrientation',()=>sync(flip.getCurrentPageIndex()));
+  sync(0);
+}
+$('go').onclick=()=>{intro.classList.add('hidden');reader.classList.remove('hidden');requestAnimationFrame(()=>requestAnimationFrame(start))};
+$('home').onclick=()=>{reader.classList.add('hidden');intro.classList.remove('hidden')};
+$('prev').onclick=()=>flip&&flip.flipPrev();
+$('next').onclick=()=>flip&&flip.flipNext();
+$('jump').onchange=e=>{if(!flip)return;const i=+e.target.value;around(i);flip.turnToPage(i);sync(flip.getCurrentPageIndex())};
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener('keydown',e=>{if(!flip||reader.classList.contains('hidden'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
+}
+</script>
+</body>
+</html>
