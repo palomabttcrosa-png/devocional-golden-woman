@@ -218,7 +218,7 @@ $('jump').onchange=e=>{if(!flip)return;const i=+e.target.value;around(i);flip.tu
 $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener('keydown',e=>{if(!fbm.classList.contains('hidden'))return;if(!flip||reader.classList.contains('hidden'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
 // ---- versões da capa ----
-const VERS=[{c:'./capa.webp?v=3',b:'./contracapa.webp?v=3',s:'./lombada.webp?v=3'},{c:'./capa2.webp?v=2',b:'./contracapa2.webp?v=2',s:'./lombada2.webp?v=2'}];
+const VERS=[{c:'./capa.webp?v=3',b:'./contracapa.webp?v=3',s:'./lombada.webp?v=3'},{c:'./capa2.webp?v=3',b:'./contracapa2.webp?v=3',s:'./lombada2.webp?v=3'}];
 let vi=0;
 function setVersion(n,anim){vi=(n+VERS.length)%VERS.length;const v=VERS[vi];
   const apply=()=>{const q=s=>stage.querySelector(s);q('.closed .front').style.backgroundImage=`url(${v.c})`;q('.closed .back').style.backgroundImage=`url(${v.b})`;q('.closed .spine').style.backgroundImage=`url(${v.s})`;
